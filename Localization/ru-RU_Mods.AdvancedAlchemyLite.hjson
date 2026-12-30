@@ -1,1 +1,51 @@
+Items: {
+    FlowerPress: {
+        DisplayName: Цветочный пресс
+        Tooltip: ""
+    }
 
+    ReinforcedPress: {
+        DisplayName: Усиленный пресс
+        Tooltip: ""
+    }
+
+    DaybloomMass: {
+        DisplayName: Масса цветка дня
+        Tooltip: ""
+    }
+
+    WaterleafMass: {
+        DisplayName: Масса воднолиста
+        Tooltip: ""
+    }
+
+    ShiverthornMass: {
+        DisplayName: Масса ледошипа
+        Tooltip: ""
+    }
+
+    MoonglowMass: {
+        DisplayName: Масса лунного сияния
+        Tooltip: ""
+    }
+
+    FireblossomMass: {
+        DisplayName: Масса огнецвета
+        Tooltip: ""
+    }
+
+    DeathweedMass: {
+        DisplayName: Масса мёртвой травы
+        Tooltip: ""
+    }
+
+    BlinkrootMass: {
+        DisplayName: Масса мерцающего корня
+        Tooltip: ""
+    }
+}
+
+Tiles: {
+    FlowerPressTile.MapEntry: Цветочный пресс
+    ReinforcedPressTile.MapEntry: Усиленный пресс
+}
