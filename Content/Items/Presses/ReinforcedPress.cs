@@ -21,15 +21,14 @@ namespace AdvancedAlchemyLite.Content.Items.Presses
         {
             itemGroup = ContentSamples.CreativeHelper.ItemGroup.CraftingObjects;
         }
-        
+
         public override void AddRecipes()
         {
             CreateRecipe()
                 .AddIngredient<FlowerPress>()
-                .AddIngredient(ItemID.PlatinumBar, 2)
-                .AddIngredient(ItemID.LivingWoodWand)
+                .AddIngredient(ItemID.TitaniumBar, 2)
                 .AddIngredient(ItemID.LeafWand)
-                .AddTile(TileID.LivingLoom)
+                .AddTile(TileID.MythrilAnvil)
                 .Register();
         }
     }

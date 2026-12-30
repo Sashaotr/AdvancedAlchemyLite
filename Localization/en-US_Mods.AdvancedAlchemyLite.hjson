@@ -83,10 +83,16 @@ Items: {
 		DisplayName: Waterleaf Extract
 		Tooltip: ""
 	}
+
+	ImprovedExtractor: {
+		Tooltip: ""
+		DisplayName: Improved Extractor
+	}
 }
 
 Tiles: {
 	FlowerPressTile.MapEntry: Flower Press
 	ReinforcedPressTile.MapEntry: Reinforced Press
 	ExtractorTile.MapEntry: Extractor
+	ImprovedExtractorTile.MapEntry: Improved Extractor
 }

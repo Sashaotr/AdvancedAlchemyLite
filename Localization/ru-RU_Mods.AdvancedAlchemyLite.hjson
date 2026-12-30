@@ -83,10 +83,16 @@ Items: {
 		DisplayName: Экстракт воднолиста
 		Tooltip: ""
 	}
+
+	ImprovedExtractor: {
+		Tooltip: ""
+		DisplayName: Улучшенный экстрактор
+	}
 }
 
 Tiles: {
 	FlowerPressTile.MapEntry: Цветочный пресс
 	ReinforcedPressTile.MapEntry: Усиленный пресс
 	ExtractorTile.MapEntry: Экстрактор
+	ImprovedExtractorTile.MapEntry: Улучшенный экстрактор
 }

@@ -25,6 +25,12 @@ namespace AdvancedAlchemyLite.Content.Items.Extracts
                 .AddIngredient(ItemID.Bottle)
                 .AddTile(ModContent.TileType<ExtractorTile>())
                 .Register();
+
+            CreateRecipe()
+                .AddIngredient(SourceMassType, 4)
+                .AddIngredient(ItemID.Bottle)
+                .AddTile(ModContent.TileType<ImprovedExtractorTile>())
+                .Register();
         }
 
         public abstract int SourceMassType { get; }
