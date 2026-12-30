@@ -43,9 +43,50 @@ Items: {
 		DisplayName: Blinkroot Mass
 		Tooltip: ""
 	}
+
+	Extractor: {
+		DisplayName: Extractor
+		Tooltip: ""
+	}
+
+	BlinkrootExtract: {
+		DisplayName: Blinkroot Extract
+		Tooltip: ""
+	}
+
+	DaybloomExtract: {
+		DisplayName: Daybloom Extract
+		Tooltip: ""
+	}
+
+	DeathweedExtract: {
+		DisplayName: Deathweed Extract
+		Tooltip: ""
+	}
+
+	FireblossomExtract: {
+		DisplayName: Fireblossom Extract
+		Tooltip: ""
+	}
+
+	MoonglowExtract: {
+		DisplayName: Moonglow Extract
+		Tooltip: ""
+	}
+
+	ShiverthornExtract: {
+		DisplayName: Shiverthorn Extract
+		Tooltip: ""
+	}
+
+	WaterleafExtract: {
+		DisplayName: Waterleaf Extract
+		Tooltip: ""
+	}
 }
 
 Tiles: {
 	FlowerPressTile.MapEntry: Flower Press
 	ReinforcedPressTile.MapEntry: Reinforced Press
+	ExtractorTile.MapEntry: Extractor
 }

@@ -7,7 +7,7 @@ namespace AdvancedAlchemyLite.Content.Items.Extractors
 {
     public class Extractor : ModItem
     {
-        public override string Texture => "AdvancedAlchemyLite/Assets/Items/Extracts/Extractor";
+        public override string Texture => "AdvancedAlchemyLite/Assets/Items/Extractors/Extractor";
 
         public override void SetDefaults()
         {

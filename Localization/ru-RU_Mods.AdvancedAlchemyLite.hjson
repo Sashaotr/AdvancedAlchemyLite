@@ -43,9 +43,50 @@ Items: {
 		DisplayName: Масса мерцающего корня
 		Tooltip: ""
 	}
+
+	Extractor: {
+		DisplayName: Экстрактор
+		Tooltip: ""
+	}
+
+	BlinkrootExtract: {
+		DisplayName: Экстракт мерцающего корня
+		Tooltip: ""
+	}
+
+	DaybloomExtract: {
+		DisplayName: Экстракт цветка дня
+		Tooltip: ""
+	}
+
+	DeathweedExtract: {
+		DisplayName: Экстракт мёрвтой травы
+		Tooltip: ""
+	}
+
+	FireblossomExtract: {
+		DisplayName: Экстракт огнецвета
+		Tooltip: ""
+	}
+
+	MoonglowExtract: {
+		DisplayName: Экстракт лунного сияния
+		Tooltip: ""
+	}
+
+	ShiverthornExtract: {
+		DisplayName: Экстракт ледошипа
+		Tooltip: ""
+	}
+
+	WaterleafExtract: {
+		DisplayName: Экстракт воднолиста
+		Tooltip: ""
+	}
 }
 
 Tiles: {
 	FlowerPressTile.MapEntry: Цветочный пресс
 	ReinforcedPressTile.MapEntry: Усиленный пресс
+	ExtractorTile.MapEntry: Экстрактор
 }
