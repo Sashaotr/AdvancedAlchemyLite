@@ -60,7 +60,7 @@ Items: {
 	}
 
 	DeathweedExtract: {
-		DisplayName: Экстракт мёрвтой травы
+		DisplayName: Экстракт мёртвой травы
 		Tooltip: ""
 	}
 
