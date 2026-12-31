@@ -88,6 +88,81 @@ Items: {
 		Tooltip: ""
 		DisplayName: Улучшенный экстрактор
 	}
+
+	BlackPearlPowder: {
+		Tooltip: ""
+		DisplayName: Пыль чёрного жемчуга
+	}
+
+	ArmoredScales: {
+		Tooltip: ""
+		DisplayName: Бронированные чешуйки
+	}
+
+	AntlionTeeth: {
+		Tooltip: ""
+		DisplayName: Муравьиные зубы
+	}
+
+	BoneFragments: {
+		DisplayName: Осколки костей
+		Tooltip: ""
+	}
+
+	CrimsonScales: {
+		DisplayName: Багряная чешуя
+		Tooltip: ""
+	}
+
+	HarpyFluff: {
+		DisplayName: Пух гарпии
+		Tooltip: ""
+	}
+
+	ObsidianDust: {
+		DisplayName: Обсидиановая пыль
+		Tooltip: ""
+	}
+
+	ObsidianScales: {
+		DisplayName: Обсидиановая чешуя
+		Tooltip: ""
+	}
+
+	PinkPearlPowder: {
+		DisplayName: Пыль розового жемчуга
+		Tooltip: ""
+	}
+
+	PolypBunch: {
+		DisplayName: Кучка полипов
+		Tooltip: ""
+	}
+
+	PrismiteScales: {
+		DisplayName: Призматическая чешуяя
+		Tooltip: ""
+	}
+
+	RottenFlesh: {
+		DisplayName: Гнилая плоть
+		Tooltip: ""
+	}
+
+	SpecularScales: {
+		DisplayName: Отражающая чешуя
+		Tooltip: ""
+	}
+
+	VertebraShard: {
+		DisplayName: Куски позвоночника
+		Tooltip: ""
+	}
+
+	WhitePearlPowder: {
+		DisplayName: Пыль белого жемчуга
+		Tooltip: ""
+	}
 }
 
 Tiles: {

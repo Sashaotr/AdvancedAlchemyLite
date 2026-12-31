@@ -88,6 +88,81 @@ Items: {
 		Tooltip: ""
 		DisplayName: Improved Extractor
 	}
+
+	BlackPearlPowder: {
+		Tooltip: ""
+		DisplayName: Black Pearl Powder
+	}
+
+	ArmoredScales: {
+		Tooltip: ""
+		DisplayName: Armored Scales
+	}
+
+	AntlionTeeth: {
+		Tooltip: ""
+		DisplayName: Antlion Teeth
+	}
+
+	BoneFragments: {
+		DisplayName: Bone Fragments
+		Tooltip: ""
+	}
+
+	CrimsonScales: {
+		DisplayName: Crimson Scales
+		Tooltip: ""
+	}
+
+	HarpyFluff: {
+		DisplayName: Harpy Fluff
+		Tooltip: ""
+	}
+
+	ObsidianDust: {
+		DisplayName: Obsidian Dust
+		Tooltip: ""
+	}
+
+	ObsidianScales: {
+		DisplayName: Obsidian Scales
+		Tooltip: ""
+	}
+
+	PinkPearlPowder: {
+		DisplayName: Pink Pearl Powder
+		Tooltip: ""
+	}
+
+	PolypBunch: {
+		DisplayName: Polyp Bunch
+		Tooltip: ""
+	}
+
+	PrismiteScales: {
+		DisplayName: Prismite Scales
+		Tooltip: ""
+	}
+
+	RottenFlesh: {
+		DisplayName: Rotten Flesh
+		Tooltip: ""
+	}
+
+	SpecularScales: {
+		DisplayName: Specular Scales
+		Tooltip: ""
+	}
+
+	VertebraShard: {
+		DisplayName: Vertebra Shard
+		Tooltip: ""
+	}
+
+	WhitePearlPowder: {
+		DisplayName: White Pearl Powder
+		Tooltip: ""
+	}
 }
 
 Tiles: {
