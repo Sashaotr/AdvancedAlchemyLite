@@ -11,6 +11,7 @@ namespace AdvancedAlchemyLite.Content.Items.ProcessedIngredients.Pressed
 
         public override void SetDefaults()
         {
+            base.SetDefaults();
             Item.width = 22;
             Item.height = 22;
         }
