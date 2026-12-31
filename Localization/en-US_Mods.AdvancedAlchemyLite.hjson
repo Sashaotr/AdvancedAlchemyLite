@@ -163,6 +163,51 @@ Items: {
 		DisplayName: White Pearl Powder
 		Tooltip: ""
 	}
+
+	BlackBile: {
+		DisplayName: Black Bile
+		Tooltip: ""
+	}
+
+	CactusJuice: {
+		DisplayName: Cactus Juice
+		Tooltip: ""
+	}
+
+	ChaosExtract: {
+		DisplayName: Chaos Extract
+		Tooltip: ""
+	}
+
+	FieryBlood: {
+		DisplayName: Fiery Blood
+		Tooltip: ""
+	}
+
+	FishOil: {
+		DisplayName: Fish Oil
+		Tooltip: ""
+	}
+
+	GlowingMushroomJuice: {
+		DisplayName: Glowing Mushroom Juice
+		Tooltip: ""
+	}
+
+	MushroomJuice: {
+		DisplayName: Mushroom Juice
+		Tooltip: ""
+	}
+
+	ScarletBlood: {
+		DisplayName: Scarlet Blood
+		Tooltip: ""
+	}
+
+	StarJuice: {
+		DisplayName: Star Juice
+		Tooltip: ""
+	}
 }
 
 Tiles: {

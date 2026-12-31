@@ -163,6 +163,51 @@ Items: {
 		DisplayName: Пыль белого жемчуга
 		Tooltip: ""
 	}
+
+	BlackBile: {
+		DisplayName: Чёрная желчь
+		Tooltip: ""
+	}
+
+	CactusJuice: {
+		DisplayName: Кактусовый сок
+		Tooltip: ""
+	}
+
+	ChaosExtract: {
+		DisplayName: Хаотический экстракт
+		Tooltip: ""
+	}
+
+	FieryBlood: {
+		DisplayName: Пламенная кровь
+		Tooltip: ""
+	}
+
+	FishOil: {
+		DisplayName: Рыбий жир
+		Tooltip: ""
+	}
+
+	GlowingMushroomJuice: {
+		DisplayName: Светящийся грибной сок
+		Tooltip: ""
+	}
+
+	MushroomJuice: {
+		DisplayName: Грибной сок
+		Tooltip: ""
+	}
+
+	ScarletBlood: {
+		DisplayName: Алая кровь
+		Tooltip: ""
+	}
+
+	StarJuice: {
+		DisplayName: Звёздный сок
+		Tooltip: ""
+	}
 }
 
 Tiles: {

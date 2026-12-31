@@ -15,6 +15,13 @@ namespace AdvancedAlchemyLite.Content.Items.ProcessedIngredients
 
         protected override string TextureCategory => "Extracted";
 
+        public override void SetDefaults()
+        {
+            base.SetDefaults();
+            Item.width = 26;
+            Item.height = 20;
+        }
+
         public override void AddRecipes()
         {
             if (ExtractorOutputStack > 0)
