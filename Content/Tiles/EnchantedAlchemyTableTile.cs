@@ -1,3 +1,4 @@
+using AdvancedAlchemyLite.Content.RecipeGroups;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -12,11 +13,6 @@ namespace AdvancedAlchemyLite.Content.Tiles
     {
         public override string Texture => "AdvancedAlchemyLite/Assets/Tiles/EnchantedAlchemyTableTile";
 
-        public override int[] AdjTiles => new int[]
-        {
-            TileID.Bottles
-        };
-
         public override void SetStaticDefaults()
         {
             Main.tileTable[Type] = true;
@@ -30,6 +26,11 @@ namespace AdvancedAlchemyLite.Content.Tiles
 
             DustType = DustID.WoodFurniture;
             HitSound = SoundID.Tink;
+
+            AdjTiles = new int[]
+            {
+                TileID.Bottles
+            };
 
             TileObjectData.newTile.CopyFrom(TileObjectData.GetTileData(TileID.AlchemyTable, 0));
             TileObjectData.addTile(Type);
