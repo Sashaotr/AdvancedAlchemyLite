@@ -216,12 +216,12 @@ Items: {
 
 	FishFeathers: {
 		DisplayName: Рыбьи перья
-		Tooltip: "лол)))"
+		Tooltip: лол)))
 	}
 
 	FishWool: {
 		DisplayName: Рыбья шерсть
-		Tooltip: "че)))"
+		Tooltip: че)))
 	}
 
 	SharkScraps: {

@@ -123,7 +123,7 @@ namespace AdvancedAlchemyLite.Content.RecipeGroups
         {
             Recipe.Create(ItemID.BlackLens)
                 .AddIngredient(ItemID.Lens)
-                .AddIngredient(ItemID.EssenceOfNight)
+                .AddIngredient(ItemID.SoulofNight)
                 .AddTile(TileID.DemonAltar)
                 .Register();
         }
