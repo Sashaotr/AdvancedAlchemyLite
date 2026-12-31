@@ -208,6 +208,26 @@ Items: {
 		DisplayName: Star Juice
 		Tooltip: ""
 	}
+
+	SunflowerOil: {
+		DisplayName: Sunflower Oil
+		Tooltip: ""
+	}
+
+	FishFeathers: {
+		DisplayName: Fish Feathers
+		Tooltip: ""
+	}
+
+	FishWool: {
+		DisplayName: Fish Wool
+		Tooltip: ""
+	}
+
+	SharkScraps: {
+		DisplayName: Shark Scraps
+		Tooltip: ""
+	}
 }
 
 Tiles: {

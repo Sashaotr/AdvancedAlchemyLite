@@ -208,6 +208,26 @@ Items: {
 		DisplayName: Звёздный сок
 		Tooltip: ""
 	}
+
+	SunflowerOil: {
+		DisplayName: Подсолнечное масло
+		Tooltip: ""
+	}
+
+	FishFeathers: {
+		DisplayName: Рыбьи перья
+		Tooltip: "лол)))"
+	}
+
+	FishWool: {
+		DisplayName: Рыбья шерсть
+		Tooltip: "че)))"
+	}
+
+	SharkScraps: {
+		DisplayName: Акульи ошмётки
+		Tooltip: ""
+	}
 }
 
 Tiles: {

@@ -11,8 +11,8 @@ namespace AdvancedAlchemyLite.Content.Items.ProcessedIngredients.Sawmill
         public override void SetDefaults()
         {
             base.SetDefaults();
-            Item.width = 24;
-            Item.height = 26;
+            Item.width = 16;
+            Item.height = 16;
         }
     }
 }
