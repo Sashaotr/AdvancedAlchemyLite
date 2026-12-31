@@ -9,6 +9,8 @@ namespace AdvancedAlchemyLite.Content.Buffs
 {
     public class AlchemicalFoolPetBuff : ModBuff
     {
+        public override string Texture => "AdvancedAlchemyLite/Assets/Buffs/AlchemicalFoolPetBuff";
+
         public override void SetStaticDefaults()
         {
             Main.buffNoTimeDisplay[Type] = true;
