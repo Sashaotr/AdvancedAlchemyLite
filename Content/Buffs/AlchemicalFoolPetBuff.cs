@@ -1,15 +1,14 @@
+
 using AdvancedAlchemyLite.Content.Projectiles.Pets;
 using Microsoft.Xna.Framework;
-using System;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace AdvancedAlchemyLite.Content.Buffs
 {
     public class AlchemicalFoolPetBuff : ModBuff
     {
-        public override string Texture => "AdvancedAlchemyLite/Assets/Items/Pets/WhiteHeart";
+        public override string Texture => "AdvancedAlchemyLite/Assets/Buffs/AlchemicalFoolPetBuff";
 
         public override void SetStaticDefaults()
         {
