@@ -256,6 +256,7 @@ Tiles: {
 Buffs: {
 	AlchemicalFoolPetBuff: {
 		DisplayName: полный дебил
+		// Description: Mods.AdvancedAlchemyLite.Buffs.AlchemicalFoolPetBuff.Description
 	}
 }
 

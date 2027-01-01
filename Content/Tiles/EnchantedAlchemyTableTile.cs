@@ -1,6 +1,5 @@
 using AdvancedAlchemyLite.Content.RecipeGroups;
 using Microsoft.Xna.Framework;
-using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
@@ -11,15 +10,21 @@ namespace AdvancedAlchemyLite.Content.Tiles
 {
     public class EnchantedAlchemyTableTile : ModTile
     {
+        private const int AnimationFrameCount = 8;
+        private const int AnimationFrameSpeed = 6;
+        private const int FrameHeight = 54;
+
         public override string Texture => "AdvancedAlchemyLite/Assets/Tiles/EnchantedAlchemyTableTile";
 
         public override void SetStaticDefaults()
         {
             Main.tileTable[Type] = true;
-            Main.tileSolidTop[Type] = true;
+            Main.tileSolidTop[Type] = false;
             Main.tileNoAttach[Type] = true;
             Main.tileFrameImportant[Type] = true;
             Main.tileLavaDeath[Type] = true;
+
+            AnimationFrameHeight = FrameHeight;
 
             TileID.Sets.DisableSmartCursor[Type] = true;
             TileID.Sets.IgnoredByNpcStepUp[Type] = true;
@@ -37,6 +42,17 @@ namespace AdvancedAlchemyLite.Content.Tiles
 
             LocalizedText name = CreateMapEntryName();
             AddMapEntry(new Color(180, 160, 220), name);
+        }
+
+        public override void AnimateTile(ref int frame, ref int frameCounter)
+        {
+            frameCounter++;
+
+            if (frameCounter >= AnimationFrameSpeed)
+            {
+                frameCounter = 0;
+                frame = (frame + 1) % AnimationFrameCount;
+            }
         }
 
         public override void NearbyEffects(int i, int j, bool closer)

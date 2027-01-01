@@ -1,3 +1,4 @@
+
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -39,28 +40,12 @@ namespace AdvancedAlchemyLite.Content.RecipeGroups
             if (!player.NearEnchantedAlchemyTable || amount <= 0)
                 return;
 
-            int originalAmount = amount;
             int consumedAmount = 0;
 
-            if (Main.LocalPlayer.alchemyTable)
+            for (int i = 0; i < amount; i++)
             {
-                for (int i = 0; i < originalAmount; i++)
-                {
-                    if (Main.rand.Next(10) != 0)
-                    {
-                        consumedAmount++;
-                    }
-                }
-            }
-            else
-            {
-                for (int i = 0; i < originalAmount; i++)
-                {
-                    if (Main.rand.Next(5) >= 2)
-                    {
-                        consumedAmount++;
-                    }
-                }
+                if (Main.rand.Next(2) == 0)
+                    consumedAmount++;
             }
 
             amount = consumedAmount;
