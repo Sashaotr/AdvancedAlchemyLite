@@ -228,6 +228,21 @@ Items: {
 		DisplayName: Shark Scraps
 		Tooltip: ""
 	}
+
+	EnchantedAlchemyTable: {
+		DisplayName: Enchanted Alchemy Table
+		Tooltip: ""
+	}
+
+	AlchemicalMixture: {
+		Tooltip: ""
+		DisplayName: Alchemical Mixture
+	}
+
+	WhiteHeart: {
+		DisplayName: White Heart
+		Tooltip: ""
+	}
 }
 
 Tiles: {
@@ -235,4 +250,14 @@ Tiles: {
 	ReinforcedPressTile.MapEntry: Reinforced Press
 	ExtractorTile.MapEntry: Extractor
 	ImprovedExtractorTile.MapEntry: Improved Extractor
+	EnchantedAlchemyTableTile.MapEntry: Enchanted Alchemy Table
 }
+
+Buffs: {
+	AlchemicalFoolPetBuff: {
+		Description: Mods.AdvancedAlchemyLite.Buffs.AlchemicalFoolPetBuff.Description
+		DisplayName: complete imbecile
+	}
+}
+
+Projectiles.AlchemicalFoolPetProjectile.DisplayName: complete imbecile

@@ -9,7 +9,7 @@ namespace AdvancedAlchemyLite.Content.Buffs
 {
     public class AlchemicalFoolPetBuff : ModBuff
     {
-        public override string Texture => "AdvancedAlchemyLite/Assets/Buffs/AlchemicalFoolPetBuff";
+        public override string Texture => "AdvancedAlchemyLite/Assets/Items/Pets/WhiteHeart";
 
         public override void SetStaticDefaults()
         {

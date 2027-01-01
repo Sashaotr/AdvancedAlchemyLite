@@ -228,6 +228,21 @@ Items: {
 		DisplayName: Акульи ошмётки
 		Tooltip: ""
 	}
+
+	EnchantedAlchemyTable: {
+		DisplayName: Зачарованный алхимический стол
+		Tooltip: ""
+	}
+
+	AlchemicalMixture: {
+		Tooltip: ""
+		DisplayName: Алхимическая смесь
+	}
+
+	WhiteHeart: {
+		DisplayName: Белое сердце
+		Tooltip: ""
+	}
 }
 
 Tiles: {
@@ -235,4 +250,14 @@ Tiles: {
 	ReinforcedPressTile.MapEntry: Усиленный пресс
 	ExtractorTile.MapEntry: Экстрактор
 	ImprovedExtractorTile.MapEntry: Улучшенный экстрактор
+	EnchantedAlchemyTableTile.MapEntry: Зачарованный алхимический стол
 }
+
+Buffs: {
+	AlchemicalFoolPetBuff: {
+		Description: Mods.AdvancedAlchemyLite.Buffs.AlchemicalFoolPetBuff.Description
+		DisplayName: полный дебил
+	}
+}
+
+Projectiles.AlchemicalFoolPetProjectile.DisplayName: полный дебил
