@@ -22,9 +22,14 @@ namespace AdvancedAlchemyLite.Content.Projectiles.Pets
         private const float JumpSpeed = 5.5f;
         private const float CatchUpDistance = 600f;
 
-        private const float FlightStartHeight = 30f;
+        private const float FlightStartHeight = 150f;
         private const float FlightEndHeight = 55f;
         private const float FlightSpeed = 8f;
+
+        private const int EngineDustCount = 3;
+        private const float EngineDustSpeed = 2.8f;
+
+        private static readonly Color EngineDustColor = new Color(205, 105, 85);
 
         public override string Texture => "AdvancedAlchemyLite/Assets/Projectiles/Pets/AlchemicalFoolPetProjectile";
 
@@ -60,7 +65,6 @@ namespace AdvancedAlchemyLite.Content.Projectiles.Pets
             }
 
             Projectile.timeLeft = 2;
-            Projectile.rotation = 0f;
 
             int followDirection = player.direction == 0 ? -1 : -player.direction;
 
@@ -102,6 +106,7 @@ namespace AdvancedAlchemyLite.Content.Projectiles.Pets
                 return;
             }
 
+            Projectile.rotation = 0f;
             UpdateWalking(player, horizontalDistance, followDirection);
         }
 
@@ -220,6 +225,7 @@ namespace AdvancedAlchemyLite.Content.Projectiles.Pets
             );
 
             Vector2 distance = targetPosition - Projectile.Center;
+            Vector2 directionToPlayer = player.Center - Projectile.Center;
 
             float distanceLength = distance.Length();
 
@@ -246,6 +252,15 @@ namespace AdvancedAlchemyLite.Content.Projectiles.Pets
                 Projectile.velocity *= 0.9f;
             }
 
+            if (directionToPlayer.LengthSquared() > 0.001f)
+            {
+                float targetRotation = directionToPlayer.ToRotation() + MathHelper.PiOver2;
+
+                Projectile.rotation += MathHelper.WrapAngle(
+                    targetRotation - Projectile.rotation
+                ) * 0.18f;
+            }
+
             Projectile.direction = targetX >= Projectile.Center.X ? 1 : -1;
             Projectile.spriteDirection = Projectile.direction;
         }
@@ -263,31 +278,47 @@ namespace AdvancedAlchemyLite.Content.Projectiles.Pets
 
         private void SpawnEngineDust()
         {
-            Projectile.localAI[0]++;
-
-            if (Projectile.localAI[0] < 3f)
-                return;
-
-            Projectile.localAI[0] = 0f;
-
-            Vector2 dustPosition = new Vector2(
-                Projectile.Center.X - 5f,
-                Projectile.Bottom.Y - 3f
+            Vector2 exhaustDirection = new Vector2(
+                -MathF.Sin(Projectile.rotation),
+                MathF.Cos(Projectile.rotation)
             );
 
-            int dustIndex = Dust.NewDust(
-                dustPosition,
-                10,
-                4,
-                DustID.Dirt,
-                -Projectile.velocity.X * 0.08f,
-                1.8f,
-                80,
-                default,
-                0.9f
-            );
+            Vector2 exhaustPosition = Projectile.Center +
+                exhaustDirection * (Projectile.height * 0.5f - 3f);
 
-            Main.dust[dustIndex].noGravity = false;
+            for (int i = 0; i < EngineDustCount; i++)
+            {
+                Vector2 spawnPosition = exhaustPosition + new Vector2(
+                    Main.rand.NextFloat(-5f, 5f),
+                    Main.rand.NextFloat(-4f, 4f)
+                );
+
+                Vector2 dustVelocity = exhaustDirection * Main.rand.NextFloat(
+                    EngineDustSpeed * 0.7f,
+                    EngineDustSpeed * 1.3f
+                );
+
+                dustVelocity += Projectile.velocity * 0.12f;
+                dustVelocity += new Vector2(
+                    Main.rand.NextFloat(-0.8f, 0.8f),
+                    Main.rand.NextFloat(-0.5f, 0.5f)
+                );
+
+                int dustIndex = Dust.NewDust(
+                    spawnPosition,
+                    5,
+                    5,
+                    DustID.Dirt,
+                    dustVelocity.X,
+                    dustVelocity.Y,
+                    20,
+                    EngineDustColor,
+                    Main.rand.NextFloat(0.9f, 1.35f)
+                );
+
+                Main.dust[dustIndex].color = EngineDustColor;
+                Main.dust[dustIndex].noGravity = false;
+            }
         }
 
         public override bool OnTileCollide(Vector2 oldVelocity)
