@@ -1,4 +1,3 @@
-
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -35,20 +34,35 @@ namespace AdvancedAlchemyLite.Content.RecipeGroups
 
         private static void ConsumeIngredients(Recipe recipe, int type, ref int amount)
         {
-            EnchantedAlchemyTablePlayer player = Main.LocalPlayer.GetModPlayer<EnchantedAlchemyTablePlayer>();
+            Player player = Main.LocalPlayer;
 
-            if (!player.NearEnchantedAlchemyTable || amount <= 0)
+            if (amount <= 0)
                 return;
 
             int consumedAmount = 0;
 
-            for (int i = 0; i < amount; i++)
+            if (player.GetModPlayer<EnchantedAlchemyTablePlayer>().NearEnchantedAlchemyTable)
             {
-                if (Main.rand.Next(2) == 0)
-                    consumedAmount++;
+                for (int i = 0; i < amount; i++)
+                {
+                    if (!Main.rand.NextBool(2))
+                        consumedAmount++;
+                }
+
+                amount = consumedAmount;
+                return;
             }
 
-            amount = consumedAmount;
+            if (player.alchemyTable)
+            {
+                for (int i = 0; i < amount; i++)
+                {
+                    if (!Main.rand.NextBool(3))
+                        consumedAmount++;
+                }
+
+                amount = consumedAmount;
+            }
         }
     }
 }
