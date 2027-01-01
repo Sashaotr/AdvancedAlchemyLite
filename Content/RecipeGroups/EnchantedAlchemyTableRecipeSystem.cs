@@ -1,3 +1,4 @@
+
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -8,11 +9,6 @@ namespace AdvancedAlchemyLite.Content.RecipeGroups
     public class EnchantedAlchemyTablePlayer : ModPlayer
     {
         public bool NearEnchantedAlchemyTable { get; set; }
-
-        public override void ResetEffects()
-        {
-            NearEnchantedAlchemyTable = false;
-        }
     }
 
     public class EnchantedAlchemyTableRecipeSystem : ModSystem
@@ -28,16 +24,27 @@ namespace AdvancedAlchemyLite.Content.RecipeGroups
                 if (!recipe.HasTile(TileID.Bottles) && !recipe.HasTile(enchantedTableType))
                     continue;
 
-                recipe.AddConsumeItemCallback(ConsumeIngredients);
+                recipe.AddConsumeIngredientCallback(ConsumeIngredients);
             }
         }
 
-        private static void ConsumeIngredients(Recipe recipe, int type, ref int amount)
+        public override void ResetNearbyTileEffects()
         {
-            Player player = Main.LocalPlayer;
+            Main.LocalPlayer.GetModPlayer<EnchantedAlchemyTablePlayer>()
+                .NearEnchantedAlchemyTable = false;
+        }
 
-            if (amount <= 0)
+        private static void ConsumeIngredients(
+            Recipe recipe,
+            int type,
+            ref int amount,
+            bool isDecrafting
+        )
+        {
+            if (isDecrafting || amount <= 0)
                 return;
+
+            Player player = Main.LocalPlayer;
 
             EnchantedAlchemyTablePlayer modPlayer =
                 player.GetModPlayer<EnchantedAlchemyTablePlayer>();
