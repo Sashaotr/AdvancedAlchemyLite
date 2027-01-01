@@ -49,36 +49,20 @@ namespace AdvancedAlchemyLite.Content.RecipeGroups
             EnchantedAlchemyTablePlayer modPlayer =
                 player.GetModPlayer<EnchantedAlchemyTablePlayer>();
 
+            if (!modPlayer.NearEnchantedAlchemyTable)
+                return;
+
             int originalAmount = amount;
+            int consumedAmount = 0;
 
-            if (modPlayer.NearEnchantedAlchemyTable)
+            for (int i = 0; i < originalAmount; i++)
             {
-                int consumedAmount = 0;
-
-                for (int i = 0; i < originalAmount; i++)
-                {
-                    if (!Main.rand.NextBool(2))
-                        consumedAmount++;
-                }
-
-                amount = consumedAmount;
-                player.alchemyTable = false;
+                if (!Main.rand.NextBool(2))
+                    consumedAmount++;
             }
 
-            if (modPlayer.NearEnchantedAlchemyTable ||
-                player.alchemyTable ||
-                player.adjTile[TileID.Bottles])
-            {
-                ModContent.GetInstance<EnchantedAlchemyTableLogger>()
-                    .LogIngredientConsumption(
-                        recipe,
-                        type,
-                        originalAmount,
-                        amount,
-                        player,
-                        modPlayer.NearEnchantedAlchemyTable
-                    );
-            }
+            amount = consumedAmount;
+            player.alchemyTable = false;
         }
     }
 }
