@@ -62,18 +62,7 @@ namespace AdvancedAlchemyLite.Content.RecipeGroups
                 }
 
                 amount = consumedAmount;
-            }
-            else if (player.alchemyTable)
-            {
-                int consumedAmount = 0;
-
-                for (int i = 0; i < originalAmount; i++)
-                {
-                    if (!Main.rand.NextBool(3))
-                        consumedAmount++;
-                }
-
-                amount = consumedAmount;
+                player.alchemyTable = false;
             }
 
             if (modPlayer.NearEnchantedAlchemyTable ||
