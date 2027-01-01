@@ -3,6 +3,7 @@ using AdvancedAlchemyLite.Content.Buffs;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace AdvancedAlchemyLite.Content.Projectiles.Pets
@@ -10,7 +11,9 @@ namespace AdvancedAlchemyLite.Content.Projectiles.Pets
     public class AlchemicalFoolPetProjectile : ModProjectile
     {
         private const int AnimationFrames = 6;
-        private const int AnimationSpeed = 6;
+        private const int WalkingAnimationSpeed = 6;
+        private const int FlyingAnimationSpeed = 5;
+
         private const float FollowDistance = 42f;
         private const float WalkingSpeed = 4.5f;
         private const float RunningSpeed = 6.5f;
@@ -18,6 +21,10 @@ namespace AdvancedAlchemyLite.Content.Projectiles.Pets
         private const float MaximumFallSpeed = 10f;
         private const float JumpSpeed = 5.5f;
         private const float CatchUpDistance = 600f;
+
+        private const float FlightStartHeight = 30f;
+        private const float FlightEndHeight = 55f;
+        private const float FlightSpeed = 8f;
 
         public override string Texture => "AdvancedAlchemyLite/Assets/Projectiles/Pets/AlchemicalFoolPetProjectile";
 
@@ -59,8 +66,25 @@ namespace AdvancedAlchemyLite.Content.Projectiles.Pets
 
             float targetX = player.Center.X + followDirection * FollowDistance;
             float horizontalDistance = targetX - Projectile.Center.X;
+            float verticalDistance = Projectile.Center.Y - player.Center.Y;
 
-            if (Vector2.DistanceSquared(Projectile.Center, player.Center) > CatchUpDistance * CatchUpDistance)
+            bool flying = Projectile.ai[0] == 1f;
+
+            if (!flying && verticalDistance > FlightStartHeight)
+            {
+                flying = true;
+                Projectile.ai[0] = 1f;
+                Projectile.tileCollide = false;
+            }
+            else if (flying && verticalDistance < FlightEndHeight)
+            {
+                flying = false;
+                Projectile.ai[0] = 0f;
+                Projectile.tileCollide = true;
+                Projectile.localAI[0] = 0f;
+            }
+
+            if (Vector2.DistanceSquared(Projectile.Center, player.Center) > CatchUpDistance * CatchUpDistance && !flying)
             {
                 Projectile.Center = new Vector2(
                     targetX,
@@ -70,13 +94,32 @@ namespace AdvancedAlchemyLite.Content.Projectiles.Pets
                 Projectile.velocity = Vector2.Zero;
             }
 
-            bool grounded = Collision.SolidCollision(
-                Projectile.position + new Vector2(0f, 2f),
-                Projectile.width,
-                Projectile.height
-            );
+            if (flying)
+            {
+                UpdateFlight(player, targetX);
+                UpdateFlightAnimation();
+                SpawnEngineDust();
+                return;
+            }
 
-            if (grounded && Projectile.velocity.Y >= 0f)
+            UpdateWalking(player, horizontalDistance, followDirection);
+        }
+
+        private void UpdateWalking(Player player, float horizontalDistance, int followDirection)
+        {
+            Projectile.tileCollide = true;
+
+            bool grounded = Projectile.velocity.Y >= 0f &&
+                Collision.SolidCollision(
+                    new Vector2(
+                        Projectile.position.X,
+                        Projectile.position.Y + Projectile.height
+                    ),
+                    Projectile.width,
+                    2
+                );
+
+            if (grounded)
             {
                 Projectile.velocity.Y = 0f;
             }
@@ -122,7 +165,7 @@ namespace AdvancedAlchemyLite.Content.Projectiles.Pets
             int movementDirection = Math.Sign(horizontalDistance);
 
             if (movementDirection == 0)
-                movementDirection = Projectile.direction;
+                movementDirection = followDirection;
 
             if (grounded && movementDirection != 0)
             {
@@ -151,7 +194,7 @@ namespace AdvancedAlchemyLite.Content.Projectiles.Pets
             {
                 Projectile.frameCounter++;
 
-                if (Projectile.frameCounter >= AnimationSpeed)
+                if (Projectile.frameCounter >= WalkingAnimationSpeed)
                 {
                     Projectile.frameCounter = 0;
                     Projectile.frame = (Projectile.frame + 1) % AnimationFrames;
@@ -162,6 +205,89 @@ namespace AdvancedAlchemyLite.Content.Projectiles.Pets
                 Projectile.frame = 0;
                 Projectile.frameCounter = 0;
             }
+        }
+
+        private void UpdateFlight(Player player, float targetX)
+        {
+            Projectile.tileCollide = false;
+            Projectile.ignoreWater = true;
+
+            float bobbing = (float)Math.Sin(Main.GameUpdateCount * 0.12f) * 4f;
+
+            Vector2 targetPosition = new Vector2(
+                targetX,
+                player.Center.Y + 25f + bobbing
+            );
+
+            Vector2 distance = targetPosition - Projectile.Center;
+
+            float distanceLength = distance.Length();
+
+            if (distanceLength > 1f)
+            {
+                Vector2 direction = distance / distanceLength;
+
+                float desiredSpeed = MathHelper.Clamp(
+                    distanceLength * 0.08f,
+                    2f,
+                    FlightSpeed
+                );
+
+                Vector2 desiredVelocity = direction * desiredSpeed;
+
+                Projectile.velocity = Vector2.Lerp(
+                    Projectile.velocity,
+                    desiredVelocity,
+                    0.12f
+                );
+            }
+            else
+            {
+                Projectile.velocity *= 0.9f;
+            }
+
+            Projectile.direction = targetX >= Projectile.Center.X ? 1 : -1;
+            Projectile.spriteDirection = Projectile.direction;
+        }
+
+        private void UpdateFlightAnimation()
+        {
+            Projectile.frameCounter++;
+
+            if (Projectile.frameCounter >= FlyingAnimationSpeed)
+            {
+                Projectile.frameCounter = 0;
+                Projectile.frame = (Projectile.frame + 1) % AnimationFrames;
+            }
+        }
+
+        private void SpawnEngineDust()
+        {
+            Projectile.localAI[0]++;
+
+            if (Projectile.localAI[0] < 3f)
+                return;
+
+            Projectile.localAI[0] = 0f;
+
+            Vector2 dustPosition = new Vector2(
+                Projectile.Center.X - 5f,
+                Projectile.Bottom.Y - 3f
+            );
+
+            int dustIndex = Dust.NewDust(
+                dustPosition,
+                10,
+                4,
+                DustID.Dirt,
+                -Projectile.velocity.X * 0.08f,
+                1.8f,
+                80,
+                default,
+                0.9f
+            );
+
+            Main.dust[dustIndex].noGravity = false;
         }
 
         public override bool OnTileCollide(Vector2 oldVelocity)
