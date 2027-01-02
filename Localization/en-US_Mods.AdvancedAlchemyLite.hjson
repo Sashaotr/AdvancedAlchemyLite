@@ -280,4 +280,8 @@ Buffs: {
 	}
 }
 
+RecipeGroups: {
+    FishingFish: fish
+}
+
 Projectiles.AlchemicalFoolPetProjectile.DisplayName: complete imbecile

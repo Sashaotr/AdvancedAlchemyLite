@@ -17,12 +17,28 @@ namespace AdvancedAlchemyLite.Content.Buffs.EnhancedPotions
 
     public class EnhancedRegenerationPlayer : ModPlayer
     {
-        public override void UpdateLifeRegen()
+        private int regenerationTimer;
+
+        public override void PostUpdate()
         {
-            if (Player.HasBuff<EnhancedRegenerationBuff>())
+            if (!Player.HasBuff<EnhancedRegenerationBuff>())
             {
-                Player.lifeRegen = System.Math.Max(Player.lifeRegen, 0) + 10;
+                regenerationTimer = 0;
+                return;
             }
+
+            regenerationTimer++;
+
+            if (regenerationTimer >= 12)
+            {
+                regenerationTimer = 0;
+                Player.Heal(1);
+            }
+        }
+
+        public override void UpdateDead()
+        {
+            regenerationTimer = 0;
         }
     }
 }

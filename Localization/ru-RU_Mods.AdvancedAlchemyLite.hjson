@@ -280,4 +280,8 @@ Buffs: {
 	}
 }
 
+RecipeGroups: {
+    FishingFish: рыба
+}
+
 Projectiles.AlchemicalFoolPetProjectile.DisplayName: полный дебил
