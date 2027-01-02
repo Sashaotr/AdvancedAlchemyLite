@@ -248,6 +248,11 @@ Items: {
 		Tooltip: ""
 		DisplayName: Enhanced Regeneration Potion
 	}
+
+	EnhancedObsidianSkinPotion: {
+		DisplayName: Obsidian Cover Potion
+		Tooltip: ""
+	}
 }
 
 Tiles: {
@@ -267,6 +272,11 @@ Buffs: {
 	EnhancedRegenerationBuff: {
 		Description: Provides enhanced life regeneration
 		DisplayName: Enhanced Regeneration
+	}
+
+	EnhancedObsidianSkinBuff: {
+		DisplayName: Obsidian cover
+		Description: Grants immunity to lava and hellfire
 	}
 }
 

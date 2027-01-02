@@ -30,7 +30,7 @@ namespace AdvancedAlchemyLite.Content.Items.EnhancedPotions
             Item.UseSound = SoundID.Item3;
 
             Item.consumable = true;
-            Item.potion = true;
+            Item.potion = false;
             Item.noMelee = true;
 
             Item.buffType = BuffType;

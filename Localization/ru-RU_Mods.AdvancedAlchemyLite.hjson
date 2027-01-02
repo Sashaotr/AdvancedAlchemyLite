@@ -248,6 +248,11 @@ Items: {
 		Tooltip: ""
 		DisplayName: Усиленное зелье регенерации
 	}
+
+	EnhancedObsidianSkinPotion: {
+		DisplayName: Зелье обсидианового покрова
+		Tooltip: ""
+	}
 }
 
 Tiles: {
@@ -267,6 +272,11 @@ Buffs: {
 	EnhancedRegenerationBuff: {
 		Description: Обеспечивает  усиленную регенерацию жизни
 		DisplayName: Усиленная регенерация
+	}
+
+	EnhancedObsidianSkinBuff: {
+		DisplayName: Обсидиановый покров
+		Description: Защищает от лавы и адского огня
 	}
 }
 
