@@ -1,3 +1,3 @@
 displayName = Advanced Alchemy Lite
 author = МZT
-version = 1.2.27
+version = 1.2.28
