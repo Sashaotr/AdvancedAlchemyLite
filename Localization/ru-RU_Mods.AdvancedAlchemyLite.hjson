@@ -243,6 +243,11 @@ Items: {
 		DisplayName: Белое сердце
 		Tooltip: ""
 	}
+
+	EnhancedRegenerationPotion: {
+		Tooltip: ""
+		DisplayName: Усиленное зелье регенерации
+	}
 }
 
 Tiles: {
@@ -256,7 +261,12 @@ Tiles: {
 Buffs: {
 	AlchemicalFoolPetBuff: {
 		DisplayName: полный дебил
-		// Description: Mods.AdvancedAlchemyLite.Buffs.AlchemicalFoolPetBuff.Description
+		Description: Вы были благословены глупеньковостью
+	}
+
+	EnhancedRegenerationBuff: {
+		Description: Обеспечивает  усиленную регенерацию жизни
+		DisplayName: Усиленная регенерация
 	}
 }
 

@@ -11,17 +11,7 @@ namespace AdvancedAlchemyLite.Content.Buffs.EnhancedPotions
 
         public override void Update(Player player, ref int buffIndex)
         {
-            for (int i = player.buffCount - 1; i >= 0; i--)
-            {
-                if (player.buffType[i] != BuffID.Regeneration)
-                    continue;
-
-                player.DelBuff(i);
-
-                if (i < buffIndex)
-                    buffIndex--;
-            }
-
+            player.ClearBuff(BuffID.Regeneration);
             player.lifeRegen += 10;
         }
     }

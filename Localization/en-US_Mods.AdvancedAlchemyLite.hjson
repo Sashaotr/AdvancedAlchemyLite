@@ -243,6 +243,11 @@ Items: {
 		DisplayName: White Heart
 		Tooltip: ""
 	}
+
+	EnhancedRegenerationPotion: {
+		Tooltip: ""
+		DisplayName: Enhanced Regeneration Potion
+	}
 }
 
 Tiles: {
@@ -256,7 +261,12 @@ Tiles: {
 Buffs: {
 	AlchemicalFoolPetBuff: {
 		DisplayName: complete imbecile
-		Description: Mods.AdvancedAlchemyLite.Buffs.AlchemicalFoolPetBuff.Description
+		Description: You were blessed with a touch of foolishness
+	}
+
+	EnhancedRegenerationBuff: {
+		Description: Provides enhanced life regeneration
+		DisplayName: Enhanced Regeneration
 	}
 }
 
